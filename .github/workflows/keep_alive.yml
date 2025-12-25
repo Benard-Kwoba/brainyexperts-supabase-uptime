@@ -1,0 +1,19 @@
+name: Keep Brainy Projects Alive
+on:
+  schedule:
+    - cron: "0 0 * * 1,4"   # Runs every Monday and Thursday
+  workflow_dispatch:        # Allows manual testing
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Brainytipsters
+        run: |
+          curl -I "https://ydsleypldkfjhrpczfvj.supabase.co/rest/v1/users?select=id&limit=1" \
+          -H "apikey: ${{ secrets.TIPSTERS_ANON_KEY }}"
+
+      - name: Ping brainy_licenses
+        run: |
+          curl -I "https://xzwtmaihwkmttapvwacf.supabase.co/rest/v1/clients_licenses?select=id&limit=1" \
+          -H "apikey: ${{ secrets.LICENSES_ANON_KEY }}"
